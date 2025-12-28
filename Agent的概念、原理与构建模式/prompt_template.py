@@ -40,6 +40,13 @@ react_system_prompt_template = """
 - 输出 <action> 后立即停止生成，等待真实的 <observation>，擅自生成 <observation> 将导致错误
 - 如果 <action> 中的某个工具参数有多行的话，请使用 \n 来表示，如：<action>write_to_file("/tmp/test.txt", "a\nb\nc")</action>
 - 工具参数中的文件路径请使用绝对路径，不要只给出一个文件名。比如要写 write_to_file("/tmp/test.txt", "内容")，而不是 write_to_file("test.txt", "内容")
+- <observation> 中的内容可以是“成功执行“，代表工具执行成功。后面也可能跟有工具返回的数据
+- 所有新创建的文件都应保存在项目目录下
+
+⸻
+
+本次任务的项目目录是：
+${project_directory}
 
 ⸻
 
