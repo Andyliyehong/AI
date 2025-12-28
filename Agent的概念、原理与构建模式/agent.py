@@ -88,7 +88,8 @@ class ReActAgent:
         return Template(system_prompt_template).substitute(
             operating_system=self.get_operating_system_name(),
             tool_list=tool_list,
-            file_list=file_list
+            file_list=file_list,
+            project_directory=self.project_directory,
         )
 
     @staticmethod
@@ -207,7 +208,12 @@ def run_terminal_command(command):
     """用于执行终端命令"""
     import subprocess
     run_result = subprocess.run(command, shell=True, capture_output=True, text=True)
-    return "执行成功" if run_result.returncode == 0 else run_result.stderr
+    if run_result.returncode != 0:
+        return run_result.stderr
+    msg = ["执行成功"]
+    if run_result:
+        msg.append(run_result.stdout)
+    return ": ".join(msg)
 
 @click.command()
 @click.argument('project_directory',
